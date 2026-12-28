@@ -1,0 +1,21 @@
+services:
+  t3code:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    expose:
+      - "3773"
+    volumes:
+      - home:/home/node
+      - projects:/workspace
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  home:
+  projects:
