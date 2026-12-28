@@ -6,7 +6,7 @@ This unofficial setup runs the [T3 Code](https://github.com/pingdotgg/t3code) we
 
 1. Put these files in a Git repository that Coolify can read. Point a dedicated hostname such as `t3.example.com` at your Coolify server.
 2. Create a [Git-based Docker Compose application](https://coolify.io/docs/applications/builds/docker-compose) in Coolify. Select **Compose** as the build strategy, set **Base Directory** to `/` and **Docker Compose Location** to `/docker-compose.yml`. The build needs the adjacent `Dockerfile`.
-3. Under **Domains**, select the `t3code` service and enter `https://t3.example.com:3773` with your hostname. The port tells Coolify where to route HTTP and WebSocket traffic inside Docker. Leave host port mappings empty.
+3. Under **Domains**, select the `t3code` service and enter `https://t3.example.com:3773` with your hostname. Keep **Force HTTPS** enabled. The port tells Coolify where to route HTTP and WebSocket traffic inside Docker. Leave host port mappings empty.
 4. Deploy one replica and wait for it to become healthy. No environment variables or provider keys are required to start.
 
 ## Deploy without Git
@@ -25,6 +25,18 @@ Open the **Pair URL** from the output within five minutes. Repeat for each new d
 
 > [!WARNING]
 > Anyone with an unused pairing link can gain terminal access to the container, including its projects and credentials. Keep the link private and use HTTPS. The container suppresses server stdout because T3 prints a pairing credential there at startup.
+
+## Connect the mobile app
+
+Generate a fresh pairing link for the phone. In the T3 Code app, tap **Connect locally instead** or **Settings → Environments → Add environment**. Paste the entire **Pair URL** into **Address** to fill in both fields, then tap **✓**. If the phone is already paired, retry the saved environment.
+
+### Browser works but the phone reports a WebSocket error
+
+In **Sharing & access → Clients**, **Can connect** means a device has permission. **Now** indicates a live connection.
+
+Traefik can send `X-Forwarded-Proto: wss` for a secure WebSocket. T3 Code 0.1.18 expects `https` when verifying the mobile app's signed request to `/ws`. The Compose file defines a [Coolify middleware](https://coolify.io/docs/core/networking/proxy/traefik/custom-middlewares) named `t3code-https` that sets this header. Keep the public connection on HTTPS.
+
+After updating the Compose file, redeploy in Coolify and retry on the phone. If it still fails, check that the generated HTTPS router's `.middlewares` label includes `t3code-https`. For a Dockerfile-only deployment, add the middleware label from [docker-compose.yml](./docker-compose.yml) to **Container labels** and append `t3code-https` to the existing HTTPS router's middleware list. Preserve existing entries and redeploy.
 
 ## Sign in to Codex
 
