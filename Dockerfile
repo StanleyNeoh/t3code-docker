@@ -1,7 +1,7 @@
 FROM node:24-bookworm-slim
 
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-        bubblewrap ca-certificates curl git openssh-client procps ripgrep vim \
+        bubblewrap ca-certificates curl gh git openssh-client procps ripgrep vim \
         fontconfig fonts-liberation libasound2 libatk-bridge2.0-0 libgbm1 \
         libnss3 libxcomposite1 libxdamage1 libxfixes3 libxkbcommon0 libxrandr2 \
     && rm -rf /var/lib/apt/lists/*
@@ -30,7 +30,7 @@ RUN npm install --global --no-audit --no-fund @openai/codex@0.180.0 \
 USER node
 ENV HOME=/home/node SHELL=/bin/bash
 WORKDIR /workspace
-RUN t3 --version && codex --version
+RUN t3 --version && codex --version && gh --version
 
 EXPOSE 3773
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \

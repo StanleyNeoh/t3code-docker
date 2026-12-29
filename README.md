@@ -1,6 +1,6 @@
 # Run T3 Code with Codex on Coolify
 
-This unofficial setup runs the [T3 Code](https://github.com/pingdotgg/t3code) web UI and server in one non-root container. It includes the Codex CLI, Git, SSH, Node.js and npm. The Dockerfile supports Linux on x86-64 and ARM64.
+This unofficial setup runs the [T3 Code](https://github.com/pingdotgg/t3code) web UI and server in one non-root container. It includes the Codex CLI, GitHub CLI (`gh`), Git, SSH, Node.js and npm. The Dockerfile supports Linux on x86-64 and ARM64.
 
 ## Deploy with Compose
 
