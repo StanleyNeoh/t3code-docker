@@ -27,10 +27,14 @@ RUN npm install --global --no-audit --no-fund @openai/codex@0.180.0 \
     && rm -rf /root/.npm \
     && install -d -o node -g node /workspace
 
+COPY --from=oven/bun:1.5.0-slim /usr/local/bin/bun /usr/local/bin/bun
+RUN ln -s bun /usr/local/bin/bunx
+
 USER node
 ENV HOME=/home/node SHELL=/bin/bash
+ENV PATH="${PATH}:${HOME}/.bun/bin"
 WORKDIR /workspace
-RUN t3 --version && codex --version && gh --version
+RUN t3 --version && codex --version && gh --version && bun --version && bunx --version
 
 EXPOSE 3773
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \

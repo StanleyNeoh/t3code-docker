@@ -1,6 +1,6 @@
 # Run T3 Code with Codex on Coolify
 
-This unofficial setup runs the [T3 Code](https://github.com/pingdotgg/t3code) web UI and server in one non-root container. It includes the Codex CLI, GitHub CLI (`gh`), Git, SSH, Node.js and npm. The Dockerfile supports Linux on x86-64 and ARM64.
+This unofficial setup runs the [T3 Code](https://github.com/pingdotgg/t3code) web UI and server in one non-root container. It includes the Codex CLI, GitHub CLI (`gh`), Git, SSH, Node.js, npm, and Bun (`bun` and `bunx`). The Dockerfile supports Linux on x86-64 and ARM64.
 
 ## Deploy with Compose
 
@@ -69,7 +69,7 @@ Clone a repository into `/workspace` from the container terminal. For example, r
 
 Stop the service before backing up both volumes. Protect backups like credentials. Keep the volumes when redeploying. Running `docker compose down -v` deletes them.
 
-To upgrade, update the T3 version and both Linux SHA-256 values from the [upstream release](https://github.com/pingdotgg/t3code/releases) in the Dockerfile. Update the pinned `@openai/codex` version there as needed, then rebuild and redeploy.
+To upgrade, update the T3 version and both Linux SHA-256 values from the [upstream release](https://github.com/pingdotgg/t3code/releases) in the Dockerfile. Update the pinned `@openai/codex` version and `oven/bun` image tag there as needed, then rebuild and redeploy.
 
 ## Try it locally
 
